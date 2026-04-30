@@ -1,5 +1,7 @@
 <?php
 
+//const APP_NAME = 'PHP Intro';
+
 function get_posts(?string $search = null, $limit = 10): array
 {
     $posts = include __DIR__ . '/../data/posts.php';

@@ -1,10 +1,42 @@
 <?php
 
+namespace Root;
+
+use App\Enums\Status;
+use App\Services\Post as PostService;
+use App\Models\Post;
+use App\Models\User;
+
+use function count;
+
+include_once __DIR__ . '/autoload.php';
 include_once __DIR__ . '/inc/functions.php';
 
-$keyword = $_GET['search'] ?? null;
+// echo '<pre>';
+// $post = new Post();
+// $post->setStatus(Status::Draft);
+// $status = $post->getStatus();
 
-$posts = get_posts(
+// var_dump($status->color()) . "\n";
+
+// //$post->updateTimestamp();
+// //$post->updateTime();
+// echo '</pre>';
+// die;
+
+//use const APP_NAME as GLOBAL_APP_NAME;
+
+define('APP_NAME', 'PHP');
+
+const APP_NAME = 'ROOT PHP Intro';
+
+echo APP_NAME . "\n";
+//echo GLOBAL_APP_NAME;
+echo count(get_posts(''));
+
+$keyword = $_GET['search'] ?? '';
+
+$posts = PostService::getPosts(
     search: $keyword,
     limit: $_GET['limit'] ?? 5
 );
@@ -32,11 +64,11 @@ $posts = get_posts(
 
 
     <?php foreach ($posts as $post) : ?>
-        <h2><?= $post['title'] ?></h2>
-        <p><?= substr($post['content'], 0, 20) ?>...</p>
-        <p><?= strlen($post['content']) ?> characters</p>
+        <h2><?= $post ?></h2>
+        <p><?= $post->summary ?></p>
+        <p><?= strlen($post->content) ?> characters</p>
         <ul>
-            <?php foreach ($post['tags'] as $tag) : ?>
+            <?php foreach ($post->tags as $tag) : ?>
                 <li><?= $tag ?></li>
             <?php endforeach; ?>
         </ul>
